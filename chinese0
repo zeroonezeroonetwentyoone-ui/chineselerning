@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Китайский: HSK 1, карточки и сопоставление</title>
+<style>
+:root{--bg:#f6faf4;--card:#fff;--fg:#17211a;--mut:#5b6b5f;--line:#cfe0cf;--grid:#2a9d3f;--gl:#a9d6b1;--accfg:#fff;--ok:#1f7a35;--okbg:#e0f2e4;--bad:#b3261e;--badbg:#f9dfdc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1511;--card:#161e18;--fg:#e8f0e9;--mut:#9bab9f;--line:#2b3a2f;--grid:#4cc264;--gl:#2d5a38;--accfg:#0f1511;--ok:#7fd893;--okbg:#1d3524;--bad:#ff8f86;--badbg:#3d2224;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1511;--card:#161e18;--fg:#e8f0e9;--mut:#9bab9f;--line:#2b3a2f;--grid:#4cc264;--gl:#2d5a38;--accfg:#0f1511;--ok:#7fd893;--okbg:#1d3524;--bad:#ff8f86;--badbg:#3d2224;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:620px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;line-height:1.2;margin:0 0 2px}
+.sub{color:var(--mut);margin:0 0 14px}
+:focus-visible{outline:3px solid var(--grid);outline-offset:2px}
+[hidden]{display:none!important}
+.kai{font-family:"KaiTi","Kaiti SC","STKaiti","BiauKai","Noto Serif CJK SC","Songti SC","PingFang SC","Microsoft YaHei",serif}
+nav{display:flex;border-bottom:2px solid var(--line);margin-bottom:14px;overflow-x:auto}
+nav button{flex:1;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:10px 4px;font:inherit;color:var(--mut);cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--fg);border-color:var(--grid);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px;padding:5px 11px;font:inherit;font-size:.9rem;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--grid);border-color:var(--grid);color:var(--accfg)}
+.opts{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:.9rem;color:var(--mut);margin-bottom:16px}
+.bar{height:6px;background:var(--line);margin:0 0 14px}
+#bar{height:100%;width:0;background:var(--grid);transition:width .3s}
+.card{background:var(--card);border:2px solid var(--grid);min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 12px;cursor:pointer;user-select:none;position:relative}
+.badge{position:absolute;top:10px;right:10px;font-size:.75rem;padding:2px 8px;border-radius:4px;background:var(--badbg);color:var(--bad);font-weight:600}
+.row{display:flex;gap:0;justify-content:center;flex-wrap:wrap}
+.cl{display:flex;flex-direction:column;align-items:stretch}
+.cl small{color:var(--mut);font-size:.95rem;height:1.5em;text-align:center}
+.gr{width:3.6rem;height:3.6rem;display:flex;align-items:center;justify-content:center;font-size:2.6rem;line-height:1;border:2px solid var(--grid);margin:0 -1px;background-image:repeating-linear-gradient(90deg,var(--gl) 0 4px,transparent 4px 8px),repeating-linear-gradient(0deg,var(--gl) 0 4px,transparent 4px 8px);background-size:100% 1px,1px 100%;background-position:center;background-repeat:no-repeat;font-family:"KaiTi","Kaiti SC","STKaiti","BiauKai","Noto Serif CJK SC","Songti SC","PingFang SC","Microsoft YaHei",serif}
+.ru{font-size:1.6rem;line-height:1.3}
+.ans{margin-top:20px;padding-top:18px;border-top:2px solid var(--line);width:100%}
+.hint{margin-top:20px;color:var(--mut);font-size:.85rem}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.btn{padding:12px 8px;border:2px solid var(--line);background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
+.btn.p{background:var(--grid);border-color:var(--grid);color:var(--accfg);font-weight:600}
+.btn.bad{border-color:var(--bad);color:var(--bad);background:var(--badbg);font-weight:600}
+.btn.sm{padding:5px 10px;font-size:.85rem;border-width:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.col{display:grid;gap:8px;align-content:start}
+.m{min-height:60px;padding:8px;border:2px solid var(--line);background:var(--card);color:var(--fg);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
+.m .kai{font-size:1.7rem;line-height:1.2}
+.m small{color:var(--mut)}
+.m.sel{border-color:var(--grid);box-shadow:0 0 0 2px var(--grid)}
+.m.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);pointer-events:none}
+.m.bad{background:var(--badbg);border-color:var(--bad);animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){.m.bad{animation:none}#bar{transition:none}}
+#mres{min-height:1.5em;margin:12px 0 0;font-weight:600}
+input[type=search]{width:100%;box-sizing:border-box;padding:10px;border:2px solid var(--line);background:var(--card);color:var(--fg);font:inherit;margin-bottom:10px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.h{font-size:1.4rem;white-space:nowrap}
+td.l{color:var(--mut);text-align:right}
+.banner{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;margin-bottom:12px;background:var(--badbg);border:1px solid var(--bad);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Китайский, HSK 1</h1>
+<p class="sub" id="cnt"></p>
+<nav id="tabs">
+<button class="on" data-t="cards">Карточки</button>
+<button data-t="learn">На изучение (<span id="lcnt">0</span>)</button>
+<button data-t="match">Сопоставление</button>
+<button data-t="list">Словарь</button>
+</nav>
+<div id="les" class="chips"></div>
+<div class="opts">
+<label><input type="checkbox" id="py" checked> Пиньинь</label>
+<label><input type="checkbox" id="rev"> Сначала перевод</label>
+</div>
+
+<section id="cards">
+<div id="onlyBanner" class="banner" hidden>
+<span>Режим: только слова «На изучение»</span>
+<button class="btn sm" id="exitOnly">Все слова</button>
+</div>
+<p class="sub" id="prog"></p>
+<div class="bar"><div id="bar"></div></div>
+<div id="card" class="card" tabindex="0" role="button" aria-label="Карточка. Нажмите, чтобы перевернуть"></div>
+<div id="actions" class="act">
+<button class="btn bad" id="dontknow">Не знаю</button>
+<button class="btn p" id="know">Знаю</button>
+<button class="btn" id="again">Ещё раз</button>
+<button class="btn" id="say">Слушать</button>
+</div>
+</section>
+
+<section id="learn" hidden>
+<div id="learnControls" style="display:flex;gap:8px;margin-bottom:12px">
+<button class="btn p" id="studyLearn" style="flex:1">Учить эти слова в карточках</button>
+<button class="btn" id="clearLearn">Очистить</button>
+</div>
+<p class="sub" id="learnEmpty" hidden>Список пуст. Нажимайте «Не знаю» в карточках, чтобы складывать сюда трудные слова.</p>
+<div class="tw"><table><tbody id="ltb"></tbody></table></div>
+</section>
+
+<section id="match" hidden>
+<p class="sub">Выберите слово слева, затем его пару справа.</p>
+<div class="grid"><div id="ml" class="col"></div><div id="mr" class="col"></div></div>
+<p id="mres" aria-live="polite"></p>
+<button class="btn p" id="nr" style="width:100%;margin-top:10px">Новый раунд</button>
+</section>
+
+<section id="list" hidden>
+<input type="search" id="q" placeholder="Поиск по иероглифам, пиньиню, переводу">
+<div class="tw"><table><tbody id="tb"></tbody></table></div>
+</section>
+</main>
+<script>
+const RAW=`#1
+你好|nǐ hǎo|привет
+王老师|wáng lǎo shī|учитель Ван
+大家|dà jiā|все, всем
+好|hǎo|хороший; хорошо
+学生|xué sheng|студент, ученик
+们|men|показатель мн. числа
+老师|lǎo shī|учитель
+您|nín|вы (вежливо)
+你们|nǐ men|вы (мн. число)
+谢谢|xiè xie|спасибо
+不客气|bù kè qi|не за что
+同学|tóng xué|однокурсник
+再见|zài jiàn|до свидания
+#2
+请问|qǐng wèn|скажите, пожалуйста
+你|nǐ|ты
+叫|jiào|называться, зваться
+什么|shén me|что, какой
+名字|míng zi|имя
+我|wǒ|я
+不|bù|не, нет
+是|shì|быть, являться
+对不起|duì bu qǐ|извините
+没关系|méi guān xi|ничего страшного
+没事|méi shì|всё в порядке
+很|hěn|очень
+高兴|gāo xìng|рад
+认识|rèn shi|знать, познакомиться
+也|yě|тоже
+#3
+人|rén|человек
+的|de|частица принадлежности
+中国|zhōng guó|Китай
+法国|fǎ guó|Франция
+中文|zhōng wén|китайский язык
+这|zhè|это
+谁|shéi|кто
+女朋友|nǚ péng you|девушка, подруга
+哪|nǎ|какой, который
+国|guó|страна
+她|tā|она
+泰国|tài guó|Таиланд
+喂|wèi|алло
+姐姐|jiě jie|старшая сестра
+工作|gōng zuò|работа; работать
+还|hái|ещё, всё ещё
+忙|máng|занятой
+吗|ma|вопросительная частица
+对|duì|верно, правильно
+太|tài|слишком
+我们|wǒ men|мы
+想|xiǎng|хотеть; думать
+#4
+有|yǒu|иметь, есть
+多少|duō shǎo|сколько
+个|gè|счётное слово
+哥哥|gē ge|старший брат
+呢|ne|частица «а ты?»
+没有|méi yǒu|нет, не иметь
+家|jiā|семья; дом
+几|jǐ|сколько (до десяти)
+口|kǒu|счётное слово для семьи; рот
+爸爸|bà ba|папа
+妈妈|mā ma|мама
+妹妹|mèi mei|младшая сестра
+和|hé|и
+儿子|ér zi|сын
+孩子|hái zi|ребёнок
+女儿|nǚ ér|дочь
+岁|suì|год (о возрасте)
+他|tā|он
+今年|jīn nián|в этом году
+多|duō|много
+大|dà|большой; старший
+#5
+今天|jīn tiān|сегодня
+号|hào|число (дата)
+月|yuè|месяц
+日|rì|день, число
+星期|xīng qī|неделя
+星期日|xīng qī rì|воскресенье (письм.)
+星期天|xīng qī tiān|воскресенье (разг.)
+休息|xiū xi|отдыхать
+会|huì|уметь; мочь
+做饭|zuò fàn|готовить еду
+做|zuò|делать
+面条儿|miàn tiáo r|лапша
+饺子|jiǎo zi|пельмени
+一些|yī xiē|несколько, немного
+菜|cài|блюдо; овощи
+下班|xià bān|заканчивать работу
+新|xīn|новый
+电脑|diàn nǎo|компьютер
+真|zhēn|действительно
+好看|hǎo kàn|красивый
+喜欢|xǐ huan|нравиться, любить
+它|tā|оно (о предмете)
+#6
+手机|shǒu jī|мобильный телефон
+电话|diàn huà|телефон
+明天|míng tiān|завтра
+去|qù|идти, ехать
+哪儿|nǎ r|где, куда
+超市|chāo shì|супермаркет
+买|mǎi|покупать
+东西|dōng xi|вещи, товары
+些|xiē|несколько
+牛奶|niú nǎi|молоко
+吃|chī|есть, кушать
+晚饭|wǎn fàn|ужин
+那边|nà bian|там
+包子|bāo zi|баоцзы (булочка с начинкой)
+非常|fēi cháng|очень, чрезвычайно
+好吃|hǎo chī|вкусный
+米饭|mǐ fàn|варёный рис
+怎么|zěn me|как
+坐|zuò|сидеть; ехать на транспорте
+出租车|chū zū chē|такси
+西安饭店|xī ān fàn diàn|ресторан «Сиань»
+#7
+现在|xiàn zài|сейчас
+点|diǎn|час (о времени)
+早上|zǎo shang|утро
+上午|shàng wǔ|первая половина дня
+分|fēn|минута
+课|kè|урок, занятие
+下午|xià wǔ|вторая половина дня
+见|jiàn|видеть, встречаться
+吧|ba|частица предложения
+电影院|diàn yǐng yuàn|кинотеатр
+看|kàn|смотреть
+电影|diàn yǐng|фильм
+事|shì|дело
+上课|shàng kè|идти на урок
+半|bàn|половина
+下课|xià kè|заканчивать урок
+在|zài|находиться; в
+里|lǐ|внутри
+晚上|wǎn shang|вечер
+医院|yī yuàn|больница
+上班|shàng bān|идти на работу
+店|diàn|магазин
+分钟|fēn zhōng|минута (длительность)
+后|hòu|после`;
+const W=[];let L=0;
+RAW.split("\n").forEach(s=>{if(s[0]=="#")L=+s.slice(1);else if(s){const[h,p,r]=s.split("|");W.push({h,p,r,l:L})}});
+const $=q=>document.querySelector(q);
+let sel=new Set([1,2,3,4,5,6,7]),known=new Set(),toLearn=new Set(),deck=[],flip=false,pick=null,err=0,left=0,onlyLearn=false;
+try{
+  known=new Set(JSON.parse(localStorage.getItem("hsk1")||"[]"));
+  toLearn=new Set(JSON.parse(localStorage.getItem("hsk1_learn")||"[]"));
+}catch(e){}
+const save=()=>{
+  try{
+    localStorage.setItem("hsk1",JSON.stringify([...known]));
+    localStorage.setItem("hsk1_learn",JSON.stringify([...toLearn]));
+  }catch(e){}
+};
+const pool=()=>W.filter(w=>sel.has(w.l));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const cells=(w,py)=>{const c=[...w.h],p=w.p.split(" ");return `<div class="row">${c.map((x,i)=>`<div class="cl"><small${py?"":" hidden"}>${p[i]||""}</small><div class="gr">${x}</div></div>`).join("")}</div>`};
+function say(t){if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}
+if(!window.speechSynthesis)$("#say").hidden=true;
+
+function switchTab(t){
+  [...$("#tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.t==t));
+  ["cards","learn","match","list"].forEach(id=>$("#"+id).hidden=id!=t);
+}
+
+function newDeck(){
+  const base=onlyLearn?pool().filter(w=>toLearn.has(w.h)):pool().filter(w=>!known.has(w.h));
+  deck=shuf(base);
+  flip=false;
+  drawCard();
+}
+function drawCard(){
+  const box=$("#card"),w=deck[0],P=pool();
+  $("#onlyBanner").hidden=!onlyLearn;
+  if(onlyLearn){
+    const rem=deck.length;
+    $("#prog").textContent=`На изучение: осталось ${rem}`;
+    $("#bar").style.width="0%";
+  }else{
+    const kn=P.filter(x=>known.has(x.h)).length;
+    $("#prog").textContent=`Выучено ${kn} из ${P.length}`;
+    $("#bar").style.width=(P.length?kn/P.length*100:0)+"%";
+  }
+  if(!w){
+    if(onlyLearn){
+      box.innerHTML=`<p class="ru">Все слова из списка повторены.</p><button class="btn p" id="backAll" style="flex:none;margin-top:14px;padding:12px 20px">Вернуться ко всем словам</button>`;
+      $("#actions").hidden=true;
+      $("#backAll").onclick=()=>{onlyLearn=false;newDeck()};
+    }else{
+      box.innerHTML=`<p class="ru">Все слова этих уроков выучены.</p><button class="btn p" id="reset" style="flex:none;margin-top:14px;padding:12px 20px">Начать заново</button>`;
+      $("#actions").hidden=true;
+      $("#reset").onclick=()=>{P.forEach(x=>known.delete(x.h));save();newDeck()};
+    }
+    return;
+  }
+  $("#actions").hidden=false;
+  const py=$("#py").checked,rev=$("#rev").checked,ru=`<div class="ru">${w.r}</div>`;
+  const front=rev?ru:cells(w,py||flip);
+  const back=rev?cells(w,true):ru;
+  const badge=toLearn.has(w.h)?`<span class="badge">На изучение</span>`:"";
+  box.innerHTML=badge+front+(flip?`<div class="ans">${back}</div>`:`<div class="hint">Нажмите, чтобы увидеть ответ</div>`);
+}
+const turn=()=>{if(deck[0]){flip=!flip;drawCard()}};
+$("#card").onclick=turn;
+$("#card").onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();turn()}};
+
+$("#dontknow").onclick=()=>{
+  if(!deck[0])return;
+  const w=deck.shift();
+  known.delete(w.h);
+  toLearn.add(w.h);
+  save();
+  deck.push(w);
+  flip=false;
+  drawLearn();
+  drawCard();
+};
+$("#again").onclick=()=>{if(deck[0]){deck.push(deck.shift());flip=false;drawCard()}};
+$("#know").onclick=()=>{
+  if(!deck[0])return;
+  const w=deck.shift();
+  known.add(w.h);
+  toLearn.delete(w.h);
+  save();
+  flip=false;
+  drawLearn();
+  drawCard();
+};
+$("#say").onclick=()=>{if(deck[0])say(deck[0].h)};
+$("#exitOnly").onclick=()=>{onlyLearn=false;newDeck()};
+
+function drawLearn(){
+  const items=pool().filter(w=>toLearn.has(w.h));
+  $("#lcnt").textContent=items.length;
+  $("#learnEmpty").hidden=items.length>0;
+  $("#learnControls").hidden=items.length===0;
+  $("#ltb").innerHTML=items.map(w=>`<tr>
+    <td class="h kai">${w.h}</td>
+    <td>${w.p}</td>
+    <td>${w.r}</td>
+    <td class="l"><button class="btn sm" data-del="${w.h}">Выучено</button></td>
+  </tr>`).join("");
+}
+$("#ltb").onclick=e=>{
+  const h=e.target.dataset.del;
+  if(!h)return;
+  toLearn.delete(h);
+  known.add(h);
+  save();
+  drawLearn();
+  if(onlyLearn)newDeck();
+  else drawCard();
+};
+$("#studyLearn").onclick=()=>{
+  onlyLearn=true;
+  switchTab("cards");
+  newDeck();
+};
+$("#clearLearn").onclick=()=>{
+  pool().forEach(w=>toLearn.delete(w.h));
+  save();
+  drawLearn();
+  if(onlyLearn){onlyLearn=false;newDeck()}
+  else drawCard();
+};
+
+function newRound(){
+  const p=shuf(pool()).slice(0,6),py=$("#py").checked,rev=$("#rev").checked;
+  pick=null;err=0;left=p.length;
+  const hz=w=>`<span class="kai">${w.h}</span>${py?`<small>${w.p}</small>`:""}`;
+  const A=w=>rev?w.r:hz(w),B=w=>rev?hz(w):w.r;
+  $("#ml").innerHTML=p.map(w=>`<button class="m" data-h="${w.h}">${A(w)}</button>`).join("");
+  $("#mr").innerHTML=shuf(p).map(w=>`<button class="m" data-h="${w.h}">${B(w)}</button>`).join("");
+  $("#mres").textContent="";
+}
+$("#match").addEventListener("click",e=>{
+  const b=e.target.closest(".m");if(!b||b.classList.contains("ok"))return;
+  if(b.parentNode.id=="ml"){if(pick)pick.classList.remove("sel");pick=b;b.classList.add("sel");return}
+  if(!pick)return;
+  if(pick.dataset.h==b.dataset.h){
+    pick.classList.remove("sel");pick.classList.add("ok");b.classList.add("ok");pick=null;
+    if(--left==0)$("#mres").textContent=err?`Готово. Ошибок: ${err}.`:"Готово, без ошибок.";
+  }else{err++;b.classList.add("bad");setTimeout(()=>b.classList.remove("bad"),400)}
+});
+$("#nr").onclick=newRound;
+
+function drawList(){
+  const q=$("#q").value.trim().toLowerCase();
+  $("#tb").innerHTML=pool().filter(w=>!q||(w.h+" "+w.p+" "+w.r).toLowerCase().includes(q)).map(w=>`<tr><td class="h kai">${w.h}</td><td>${w.p}</td><td>${w.r}</td><td class="l">${w.l}</td></tr>`).join("");
+}
+$("#q").oninput=drawList;
+
+const les=$("#les");
+for(let i=1;i<=7;i++)les.insertAdjacentHTML("beforeend",`<button aria-pressed="true" data-l="${i}">Урок ${i}</button>`);
+les.onclick=e=>{
+  const l=+e.target.dataset.l;if(!l)return;
+  if(sel.has(l)){if(sel.size==1)return;sel.delete(l)}else sel.add(l);
+  e.target.setAttribute("aria-pressed",sel.has(l));refresh();
+};
+$("#py").onchange=$("#rev").onchange=()=>{drawCard();newRound()};
+$("#tabs").onclick=e=>{
+  const b=e.target.closest("button");
+  if(b&&b.dataset.t)switchTab(b.dataset.t);
+};
+function refresh(){
+  $("#cnt").textContent=`Уроки 1–7, слов в выборке: ${pool().length}`;
+  drawLearn();newDeck();newRound();drawList();
+}
+refresh();
+</script>
+</body>
+</html>
